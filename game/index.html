@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Cove — a day of fishing from dawn to dusk</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10142e; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 800));
+    height: min(100vh, calc(100vw * 800 / 1280));
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+  aria-label="Moonlit Cove: a fishing game. Hold Space or the mouse to charge a cast and release to throw, set hook depth with the arrow keys or mouse, strike when the bobber dives, then hold to reel while managing line tension. Sell your basket at the pier shop and buy better bait and rods before dusk."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./src/config.js"></script>
+<script src="./src/random.js"></script>
+<script src="./src/world.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/input.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
